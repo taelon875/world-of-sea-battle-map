@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Sea Battle - Donations & Points</title>
+    <link rel="stylesheet" href="donations.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>World of Sea Battle - Donations & Points</h1>
+            <div class="user-info">
+                <span id="username-display"></span>
+                <span id="points-display"></span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="donate">Donate Materials</button>
+            <button class="tab-btn" data-tab="my-donations">My Donations</button>
+            <button class="tab-btn" data-tab="officer" id="officer-tab" style="display: none;">Officer Panel</button>
+            <button class="tab-btn" data-tab="admin" id="admin-tab" style="display: none;">Admin Logs</button>
+        </nav>
+
+        <!-- Donate Materials Tab -->
+        <div id="donate-tab" class="tab-content active">
+            <h2>Donate Materials</h2>
+            <div id="materials-list" class="materials-grid">
+                <!-- Materials will be loaded here -->
+            </div>
+        </div>
+
+        <!-- My Donations Tab -->
+        <div id="my-donations-tab" class="tab-content">
+            <h2>My Donation History</h2>
+            <div id="my-donations-list">
+                <!-- User's donations will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Officer Panel Tab -->
+        <div id="officer-tab" class="tab-content">
+            <h2>Officer Panel</h2>
+            
+            <div class="officer-section">
+                <h3>Manage Materials</h3>
+                <form id="add-material-form" class="form-card">
+                    <h4>Add New Material</h4>
+                    <div class="form-group">
+                        <label>Material Name:</label>
+                        <input type="text" id="material-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Points Value:</label>
+                        <input type="number" id="material-points" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category:</label>
+                        <select id="material-category">
+                            <option value="materials">Materials</option>
+                            <option value="gold">Gold</option>
+                            <option value="resources">Resources</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Material</button>
+                </form>
+
+                <h3>Manage User Points</h3>
+                <form id="adjust-points-form" class="form-card">
+                    <h4>Adjust User Points</h4>
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="adjust-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Points Change:</label>
+                        <input type="number" id="adjust-points" required>
+                        <small>Use negative numbers to subtract points</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason:</label>
+                        <input type="text" id="adjust-reason" placeholder="e.g., Bonus, Penalty, etc.">
+                    </div>
+                    <button type="submit" class="btn-primary">Adjust Points</button>
+                </form>
+
+                <h3>Pending Donations</h3>
+                <div id="pending-donations-list">
+                    <!-- Pending donations will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Logs Tab -->
+        <div id="admin-tab" class="tab-content">
+            <h2>Admin - Point Transaction Logs</h2>
+            <div class="admin-controls">
+                <input type="text" id="log-search" placeholder="Search by username...">
+                <button id="export-logs-btn" class="btn-secondary">Export Logs</button>
+            </div>
+            <div id="point-logs-list">
+                <!-- Point logs will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Donation Modal -->
+    <div id="donation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Submit Donation</h2>
+            <form id="donation-form">
+                <input type="hidden" id="donation-material-id">
+                <div class="form-group">
+                    <label>Material:</label>
+                    <input type="text" id="donation-material-name" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Quantity:</label>
+                    <input type="number" id="donation-quantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Points per unit:</label>
+                    <input type="text" id="donation-points-per-unit" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Total Points:</label>
+                    <input type="text" id="donation-total-points" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Notes (optional):</label>
+                    <textarea id="donation-notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Donation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Load scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="donations.js"></script>
+</body>
+</html>
+
